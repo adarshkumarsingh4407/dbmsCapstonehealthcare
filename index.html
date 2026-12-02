@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Management System - Login</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="login">
+  <div class="box">
+    <h1>Healthcare Management System</h1>
+
+    <form id="loginForm">
+      <label>Username<input name="username" required autofocus></label>
+      <label>Password<input name="password" type="password" required></label>
+      <button class="btn">Login</button>
+    </form>
+    <p>Naya patient? <a id="showReg">Account banao</a></p>
+    <p class="hint">Demo login: admin / admin123, doctor1 / doctor123, patient1 / patient123</p>
+  </div>
+
+  <div class="box" id="regBox" hidden>
+    <h2>Patient account banao</h2>
+    <form id="regForm">
+      <label>Poora naam<input name="name" required></label>
+      <div class="two">
+        <label>Gender<select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></label>
+        <label>Date of birth<input name="dob" type="date" required></label>
+      </div>
+      <div class="two">
+        <label>Phone<input name="phone"></label>
+        <label>Blood group<input name="blood_group" maxlength="3"></label>
+      </div>
+      <label>Address<input name="address"></label>
+      <div class="two">
+        <label>Username<input name="username" required></label>
+        <label>Password (6+)<input name="password" type="password" minlength="6" required></label>
+      </div>
+      <button class="btn">Account banao</button>
+    </form>
+    <p><a id="showLogin">Login par wapas jao</a></p>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="/js/common.js"></script>
+<script>
+const home={admin:'/admin/',doctor:'/doctor/',patient:'/patient/'};
+const u=getUser();
+if(u&&localStorage.getItem('token'))location.href=home[u.role];
+
+$('showReg').onclick=function(){document.querySelector('.box').hidden=true;$('regBox').hidden=false;};
+$('showLogin').onclick=function(){document.querySelector('.box').hidden=false;$('regBox').hidden=true;};
+
+$('loginForm').onsubmit=async function(e){
+  e.preventDefault();
+  const r=await run(function(){return api('/auth/login','POST',form('loginForm'));});
+  if(!r)return;
+  localStorage.setItem('token',r.token);
+  localStorage.setItem('user',JSON.stringify(r.user));
+  location.href=home[r.user.role];
+};
+$('regForm').onsubmit=async function(e){
+  e.preventDefault();
+  const r=await run(function(){return api('/auth/register','POST',form('regForm'));},'Account ban gaya, ab login karo');
+  if(r)$('showLogin').click();
+};
+</script>
+</body>
+</html>

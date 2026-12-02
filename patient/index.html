@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient - Healthcare System</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">Healthcare System</div>
+    <div class="role">Patient portal</div>
+    <nav>
+      <button data-tab="profile">My profile</button>
+      <button data-tab="appointments">Appointments</button>
+      <button data-tab="prescriptions">Prescriptions</button>
+      <button data-tab="tests">Test reports</button>
+      <button data-tab="bills">Bills</button>
+    </nav>
+    <div class="who" id="who"></div>
+    <button class="out" onclick="logout()">Logout</button>
+  </aside>
+
+  <main>
+    <section id="tab-profile">
+      <h2>My profile</h2>
+      <div class="profile" id="profileBox"></div>
+      <h3>Medical history</h3>
+      <div id="historyTable"></div>
+    </section>
+
+    <section id="tab-appointments">
+      <h2>Appointments</h2>
+      <h3>Nayi appointment book karo</h3>
+      <form class="row" id="bookForm">
+        <label>Doctor<select name="doctor_id" id="docSelect" style="min-width:260px"></select></label>
+        <label>Date<input name="appt_date" id="bookDate" type="date" required></label>
+        <label>Time<select name="appt_time" id="timeSelect"></select></label>
+        <button class="btn">Book karo</button>
+      </form>
+      <h3>Meri appointments</h3>
+      <div id="apptTable"></div>
+    </section>
+
+    <section id="tab-prescriptions">
+      <h2>Prescriptions</h2>
+      <div id="prescTable"></div>
+    </section>
+
+    <section id="tab-tests">
+      <h2>Test reports</h2>
+      <div id="testTable"></div>
+    </section>
+
+    <section id="tab-bills">
+      <h2>Bills</h2>
+      <form class="row">
+        <label>Payment method
+          <select id="payMethod"><option>Cash</option><option>Card</option><option>Online</option></select>
+        </label>
+      </form>
+      <div id="billTable"></div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="/js/common.js"></script>
+<script src="/js/patient.js"></script>
+</body>
+</html>

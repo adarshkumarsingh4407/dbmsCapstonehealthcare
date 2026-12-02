@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor - Healthcare System</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">Healthcare System</div>
+    <div class="role">Doctor panel</div>
+    <nav>
+      <button data-tab="appointments">My appointments</button>
+      <button data-tab="patients">My patients</button>
+      <button data-tab="consult">Consultation</button>
+    </nav>
+    <div class="who" id="who"></div>
+    <button class="out" onclick="logout()">Logout</button>
+  </aside>
+
+  <main>
+    <section id="tab-appointments">
+      <h2>My appointments</h2>
+      <form class="row">
+        <label>Status filter
+          <select id="fstatus" onchange="loadAppts()">
+            <option value="">Sab</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option>
+          </select>
+        </label>
+      </form>
+      <div id="apptTable"></div>
+    </section>
+
+    <section id="tab-patients">
+      <h2>My patients</h2>
+      <div id="patientTable"></div>
+    </section>
+
+    <section id="tab-consult">
+      <h2>Consultation</h2>
+      <p id="consultInfo" class="empty">Pehle My appointments me se kisi appointment par Open dabao.</p>
+      <div id="consultBody" hidden>
+        <h3>Medical history</h3>
+        <div id="historyTable"></div>
+        <form class="row" id="historyForm">
+          <label>Condition<input name="condition_name" required></label>
+          <label>Notes<input name="notes"></label>
+          <button class="btn">History me jodo</button>
+        </form>
+
+        <h3>Diagnostic tests</h3>
+        <div id="testTable"></div>
+        <form class="row" id="testForm">
+          <label>Test ka naam<input name="test_name" required></label>
+          <label>Result<input name="result"></label>
+          <label>Cost (Rs)<input name="cost" type="number" min="0" value="0" style="min-width:100px"></label>
+          <button class="btn">Test jodo</button>
+        </form>
+
+        <h3>Prescription</h3>
+        <div id="prescTable"></div>
+        <form class="row" id="prescForm">
+          <label>Medicine<select name="medicine_id" id="medSelect"></select></label>
+          <label>Dosage<input name="dosage" placeholder="1 tablet daily" required></label>
+          <label>Din<input name="days" type="number" min="1" required style="min-width:80px"></label>
+          <button class="btn">Medicine jodo</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="/js/common.js"></script>
+<script src="/js/doctor.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Healthcare System</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">Healthcare System</div>
+    <div class="role">Admin panel</div>
+    <nav>
+      <button data-tab="overview">Overview</button>
+      <button data-tab="patients">Patients</button>
+      <button data-tab="doctors">Doctors</button>
+      <button data-tab="appointments">Appointments</button>
+      <button data-tab="billing">Billing</button>
+      <button data-tab="reports">Reports</button>
+    </nav>
+    <div class="who" id="who"></div>
+    <button class="out" onclick="logout()">Logout</button>
+  </aside>
+
+  <main>
+    <section id="tab-overview">
+      <h2>Overview</h2>
+      <dl class="stats" id="stats"></dl>
+      <h3>Upcoming appointments</h3>
+      <div id="upcoming"></div>
+    </section>
+
+    <section id="tab-patients">
+      <h2>Patients</h2>
+      <form class="row" id="patientSearch">
+        <label>Naam ya ID se dhundo<input id="q" placeholder="Usman ya 3"></label>
+        <button class="btn">Search</button>
+      </form>
+      <h3>Naya patient</h3>
+      <form class="row" id="patientForm">
+        <label>Naam<input name="name" required></label>
+        <label>Gender<select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></label>
+        <label>Date of birth<input name="dob" type="date" required></label>
+        <label>Phone<input name="phone"></label>
+        <label>Address<input name="address"></label>
+        <label>Blood group<input name="blood_group" maxlength="3" style="min-width:90px"></label>
+        <button class="btn">Patient save karo</button>
+      </form>
+      <div id="patientTable"></div>
+    </section>
+
+    <section id="tab-doctors">
+      <h2>Doctors</h2>
+      <form class="row" id="doctorForm">
+        <label>Naam<input name="name" required></label>
+        <label>Specialization<input name="specialization" required></label>
+        <label>Phone<input name="phone"></label>
+        <label>Fee (Rs)<input name="consultation_fee" type="number" min="0" required style="min-width:100px"></label>
+        <label>Department<select name="dept_id" id="deptSelect"></select></label>
+        <button class="btn">Doctor save karo</button>
+      </form>
+      <div id="doctorTable"></div>
+    </section>
+
+    <section id="tab-appointments">
+      <h2>Appointments</h2>
+      <form class="row" id="apptForm">
+        <label>Patient<select name="patient_id" id="apPatient"></select></label>
+        <label>Doctor<select name="doctor_id" id="apDoctor"></select></label>
+        <label>Date<input name="appt_date" type="date" required></label>
+        <label>Time<input name="appt_time" type="time" required></label>
+        <button class="btn">Appointment book karo</button>
+      </form>
+      <form class="row">
+        <label>Status filter
+          <select id="apFilter" onchange="loadAppts()">
+            <option value="">Sab</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option>
+          </select>
+        </label>
+      </form>
+      <div id="apptTable"></div>
+    </section>
+
+    <section id="tab-billing">
+      <h2>Billing and payments</h2>
+      <form class="row" id="payForm">
+        <label>Bill ID<input name="bill_id" type="number" min="1" required style="min-width:90px"></label>
+        <label>Amount (Rs)<input name="amount" type="number" min="1" required style="min-width:110px"></label>
+        <label>Method<select name="method"><option>Cash</option><option>Card</option><option>Online</option></select></label>
+        <button class="btn">Payment record karo</button>
+      </form>
+      <div id="billTable"></div>
+    </section>
+
+    <section id="tab-reports">
+      <h2>Department-wise report</h2>
+      <div id="deptReport"></div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
